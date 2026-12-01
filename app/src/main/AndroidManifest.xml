@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Permiso para enviar notificaciones en Android 13+ (API 33+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Androidserviciosynotificaciones">
+
+        <!-- Actividad Principal -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Actividad para el Ejercicio 5 (Ver detalles de notificación) -->
+        <activity
+            android:name=".DetalleActivity"
+            android:exported="false" />
+
+        <!-- Servicios (Ejercicios 1, 2, 3 y 4) -->
+        <service
+            android:name=".ServicioContador"
+            android:exported="false" />
+
+        <service
+            android:name=".ServicioOperacion"
+            android:exported="false" />
+
+        <service
+            android:name=".ServicioDescarga"
+            android:exported="false" />
+
+        <!-- Broadcast Receivers (Ejercicios 5, 7 y 8) -->
+        <receiver
+            android:name=".CancelarReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".ReceptorCargador"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".ReceptorModoAvion"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.AIRPLANE_MODE" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>
